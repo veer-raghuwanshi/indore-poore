@@ -80,7 +80,7 @@ const DEMO_VIDEOS: VideoItem[] = [
     category: 'Crunch Test',
     duration: '5:12',
     description: 'Automatic machine se golgappa banane ka poora process — dough se le kar crispy puri tak.',
-    youtubeId: 'OfPDgGbVDBc',
+    youtubeId: 'wGMD-bMkZ-4',
   },
   {
     id: 2,
@@ -88,7 +88,7 @@ const DEMO_VIDEOS: VideoItem[] = [
     category: 'Packing',
     duration: '3:48',
     description: 'Touch-free automated line — shaping, frying aur moisture-lock sealed pouch packing.',
-    youtubeId: 'dMH0bHeiRNg',
+    youtubeId: '9EEQ8UWfPKA',
   },
   {
     id: 3,
@@ -96,7 +96,7 @@ const DEMO_VIDEOS: VideoItem[] = [
     category: 'Events',
     duration: '4:30',
     description: 'Bulk production facility mein crispy golgappe kaise bante hain — full factory tour.',
-    youtubeId: 'FqEXwN-M9KQ',
+    youtubeId: 'HlnRstZB3BU',
   },
 ];
 
