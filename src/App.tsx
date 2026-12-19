@@ -167,7 +167,6 @@ export default function App() {
   // Background audio
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [audioReady, setAudioReady] = useState(false);
 
   const [packetCount, setPacketCount] = useState<number>(10);
   const [formData, setFormData] = useState({
@@ -189,33 +188,29 @@ export default function App() {
 
     // Background audio setup — autoplay on first user interaction
     const audio = new Audio('/bg-audio.mp3');
-    audio.loop = true;
+    audio.loop = false;
     audio.volume = 0.35;
     audioRef.current = audio;
 
-    audio.addEventListener('canplaythrough', () => setAudioReady(true));
+    audio.addEventListener('canplaythrough', () => {});
 
-    // Try autoplay immediately
-    const tryAutoplay = () => {
-      audio.play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {
-          // Browser blocked autoplay — play on first click/touch
-          const playOnInteraction = () => {
-            audio.play()
-              .then(() => {
-                setIsPlaying(true);
-                document.removeEventListener('click', playOnInteraction);
-                document.removeEventListener('touchstart', playOnInteraction);
-              })
-              .catch(() => {});
-          };
-          document.addEventListener('click', playOnInteraction);
-          document.addEventListener('touchstart', playOnInteraction);
-        });
+    // Jaise hi page khule aur user pehli baar click/touch kare — ek baar chalao
+    const playOnce = () => {
+      if (audioRef.current && !isPlaying) {
+        audio.play()
+          .then(() => {
+            setIsPlaying(true);
+            // Audio khatam hone pe playing state false karo
+            audio.addEventListener('ended', () => setIsPlaying(false), { once: true });
+          })
+          .catch(() => {});
+      }
+      document.removeEventListener('click', playOnce);
+      document.removeEventListener('touchstart', playOnce);
     };
 
-    tryAutoplay();
+    document.addEventListener('click', playOnce);
+    document.addEventListener('touchstart', playOnce);
 
     return () => {
       audio.pause();
