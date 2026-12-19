@@ -435,6 +435,43 @@ export default function App() {
         )}
       </header>
 
+      {/* ── MARQUEE PUNCHLINE STRIP ── */}
+      <div className="bg-[#1B4332] text-white py-2.5 overflow-hidden border-b border-[#143326]">
+        <style>{`
+          @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+          }
+          .marquee-track { animation: marquee 28s linear infinite; }
+          .marquee-track:hover { animation-play-state: paused; }
+        `}</style>
+        <div className="flex whitespace-nowrap marquee-track">
+          {[
+            '🫧 Aapka Business, Hamari Pani Poori Supply!',
+            '✨ Freshness, Hygiene aur Quality — Guaranteed',
+            '📦 100-Piece Sealed Packet — Zero Breakage',
+            '🏆 Indore Ka Sabse Trusted Pani Puri Brand',
+            '🚚 Shadi, Festival, Thela — Sab Ke Liye Supply',
+            '🛡️ FSSAI Certified • Touch-Free • Moisture-Lock',
+            '💚 Pani Poori Supply Ka Bharosemand Partner',
+            '⭐ Crunch Jo Tike — Quality Jo Dikhe',
+            '🫧 Aapka Business, Hamari Pani Poori Supply!',
+            '✨ Freshness, Hygiene aur Quality — Guaranteed',
+            '📦 100-Piece Sealed Packet — Zero Breakage',
+            '🏆 Indore Ka Sabse Trusted Pani Puri Brand',
+            '🚚 Shadi, Festival, Thela — Sab Ke Liye Supply',
+            '🛡️ FSSAI Certified • Touch-Free • Moisture-Lock',
+            '💚 Pani Poori Supply Ka Bharosemand Partner',
+            '⭐ Crunch Jo Tike — Quality Jo Dikhe',
+          ].map((text, i) => (
+            <span key={i} className="inline-flex items-center gap-2 px-8 text-xs font-semibold tracking-wide text-[#FCD34D]">
+              {text}
+              <span className="text-white/30 mx-2">|</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* ── HERO ── */}
       <section id="home" className="relative py-14 lg:py-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -446,14 +483,14 @@ export default function App() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#1B4332] leading-[1.12]">
-                Indore Poore <br />
-                <span className="text-[#C2410C]">100-Piece Crispy</span> Pani Puri Packets
+                Aapka Business,{' '}
+                <span className="text-[#C2410C]">Hamari Pani Poori</span> Supply!
               </h1>
 
               <p className="text-base sm:text-lg text-[#4B5563] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                Ab shadi, festivals, events, aur chat stalls ke liye bina jhanjhat ke — seedha{' '}
-                <strong className="text-[#1B4332]">touch-free, FSSAI-certified</strong> aur
-                moisture-lock packed 100-piece golden puri pouches.
+                Freshness, Hygiene aur Quality ke saath —{' '}
+                <strong className="text-[#1B4332]">Pani Poori supply ka trusted partner.</strong>{' '}
+                Shadi, festivals, events aur daily thela supply ke liye Indore ka sabse bharosemand naam.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
