@@ -473,7 +473,7 @@ export default function App() {
       </div>
 
       {/* ── HERO ── */}
-      <section id="home" className="relative py-14 lg:py-24 overflow-hidden">
+      <section id="home" className="relative py-14 lg:py-24 overflow-hidden hero-bg-glow">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
@@ -484,7 +484,7 @@ export default function App() {
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#1B4332] leading-[1.12]">
                 Aapka Business,{' '}
-                <span className="text-[#C2410C]">Hamari Pani Poori</span> Supply!
+                <span className="text-[#C2410C] shimmer-gold" style={{WebkitTextFillColor: undefined}}>Hamari Pani Poori</span> Supply!
               </h1>
 
               <p className="text-base sm:text-lg text-[#4B5563] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
@@ -496,14 +496,14 @@ export default function App() {
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                 <a
                   href="#inquiry"
-                  className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#1B4332] text-white font-semibold text-sm uppercase tracking-wider hover:bg-[#143326] transition-all shadow-md flex items-center justify-center gap-2"
+                  className="btn-glow w-full sm:w-auto px-8 py-4 rounded-full bg-[#1B4332] text-white font-semibold text-sm uppercase tracking-wider hover:bg-[#143326] transition-all shadow-md flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" />
                   Bulk Order Inquiry
                 </a>
                 <a
                   href="#videos"
-                  className="w-full sm:w-auto px-8 py-4 rounded-full bg-white border border-[#D6CFC2] text-[#1B4332] font-semibold text-sm uppercase tracking-wider hover:border-[#1B4332] transition-all flex items-center justify-center gap-2"
+                  className="btn-glow w-full sm:w-auto px-8 py-4 rounded-full bg-white border border-[#D6CFC2] text-[#1B4332] font-semibold text-sm uppercase tracking-wider hover:border-[#1B4332] transition-all flex items-center justify-center gap-2"
                 >
                   <Play className="w-4 h-4" />
                   Watch Manufacturing Videos
@@ -511,15 +511,15 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-sm rounded-3xl bg-white border border-[#E5DFD3] p-5 shadow-xl">
+            <div className="lg:col-span-5 flex justify-center card-3d-wrap">
+              <div className="relative w-full max-w-sm rounded-3xl bg-white border border-[#E5DFD3] p-5 shadow-xl card-3d">
                 <div className="absolute -top-3 right-5 px-3.5 py-1 rounded-full bg-[#C2410C] text-white text-[11px] font-bold uppercase tracking-wider shadow">
                   100 Pcs Pouch
                 </div>
                 <img
                   src="/packet.png"
                   alt="Indore Poore 100-Piece Crispy Pani Puri Packet"
-                  className="w-full aspect-[4/5] object-cover rounded-2xl border border-[#F3EFE6]"
+                  className="w-full aspect-[4/5] object-cover rounded-2xl border border-[#F3EFE6] float-anim"
                 />
                 <div className="mt-4 flex items-center justify-between px-1">
                   <div>
@@ -546,8 +546,8 @@ export default function App() {
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="bg-white rounded-2xl p-5 border border-[#E5DFD3] flex items-start gap-3.5 shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-[#1B4332]/10 text-[#1B4332] flex items-center justify-center shrink-0">
+                <div key={item.title} className="trust-card-3d bg-white rounded-2xl p-5 border border-[#E5DFD3] flex items-start gap-3.5 shadow-sm">
+                  <div className="icon-3d w-10 h-10 rounded-xl bg-[#1B4332]/10 text-[#1B4332] flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
@@ -647,7 +647,7 @@ export default function App() {
             {filteredVideos.map((vid) => (
               <div
                 key={vid.id}
-                className="bg-white rounded-2xl overflow-hidden border border-[#E5DFD3] shadow-sm hover:shadow-lg transition-all flex flex-col"
+                className="video-card-3d bg-white rounded-2xl overflow-hidden border border-[#E5DFD3] shadow-sm flex flex-col"
               >
                 {/* YouTube Embed — plays directly on page */}
                 <div className="aspect-video">
@@ -698,7 +698,7 @@ export default function App() {
             ].map((card) => {
               const Icon = card.icon;
               return (
-                <div key={card.title} className="bg-white rounded-3xl p-6 border border-[#E5DFD3] shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between space-y-5">
+                <div key={card.title} className="bulk-card-3d bg-white rounded-3xl p-6 border border-[#E5DFD3] shadow-sm flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
                     <div className="w-11 h-11 rounded-2xl bg-[#1B4332]/10 text-[#1B4332] flex items-center justify-center">
                       <Icon className="w-5 h-5" />
