@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Phone,
   Mail,
@@ -23,6 +23,9 @@ import {
   Copy,
   Check,
   ExternalLink,
+  Volume2,
+  VolumeX,
+  Pause,
 } from 'lucide-react';
 
 // ============================================================================
@@ -161,6 +164,11 @@ export default function App() {
   const [selectedVideo, setSelectedVideo] = useState<VideoItem | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // Background audio
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [audioReady, setAudioReady] = useState(false);
+
   const [packetCount, setPacketCount] = useState<number>(10);
   const [formData, setFormData] = useState({
     name: '',
@@ -178,6 +186,41 @@ export default function App() {
   useEffect(() => {
     fetchBrandInfo().then((res) => setBrandInfo(res.data));
     fetchVideos().then((res) => setVideos(res.data));
+
+    // Background audio setup — autoplay on first user interaction
+    const audio = new Audio('/bg-audio.mp3');
+    audio.loop = true;
+    audio.volume = 0.35;
+    audioRef.current = audio;
+
+    audio.addEventListener('canplaythrough', () => setAudioReady(true));
+
+    // Try autoplay immediately
+    const tryAutoplay = () => {
+      audio.play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {
+          // Browser blocked autoplay — play on first click/touch
+          const playOnInteraction = () => {
+            audio.play()
+              .then(() => {
+                setIsPlaying(true);
+                document.removeEventListener('click', playOnInteraction);
+                document.removeEventListener('touchstart', playOnInteraction);
+              })
+              .catch(() => {});
+          };
+          document.addEventListener('click', playOnInteraction);
+          document.addEventListener('touchstart', playOnInteraction);
+        });
+    };
+
+    tryAutoplay();
+
+    return () => {
+      audio.pause();
+      audio.src = '';
+    };
   }, []);
 
   const categories = ['All', 'Crunch Test', 'Packing', 'Events'];
@@ -275,6 +318,17 @@ export default function App() {
     setCopied(false);
   };
 
+  const toggleAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+    } else {
+      audio.play().then(() => setIsPlaying(true)).catch(() => {});
+    }
+  };
+
   const handleCopySummary = () => {
     if (!inquiryResult?.summaryText) return;
     navigator.clipboard.writeText(inquiryResult.summaryText).then(() => {
@@ -299,6 +353,30 @@ export default function App() {
         a, button, select, [role="button"] { cursor: ${PURI_CURSOR_POINTER} !important; }
         input, textarea { cursor: text !important; }
       `}</style>
+
+      {/* ── FLOATING AUDIO BUTTON ── */}
+      <button
+        onClick={toggleAudio}
+        title={isPlaying ? 'Audio band karo' : 'Audio chalao'}
+        className="fixed bottom-6 right-6 z-50 w-13 h-13 flex items-center justify-center rounded-full bg-[#1B4332] text-white shadow-xl hover:bg-[#143326] transition-all border-2 border-[#D4AF37]"
+        style={{ width: '52px', height: '52px' }}
+      >
+        {isPlaying ? (
+          <span className="flex flex-col items-center">
+            <Pause className="w-5 h-5" />
+            <span className="text-[8px] mt-0.5 font-bold tracking-wide">PAUSE</span>
+          </span>
+        ) : (
+          <span className="flex flex-col items-center">
+            <Volume2 className="w-5 h-5" />
+            <span className="text-[8px] mt-0.5 font-bold tracking-wide">PLAY</span>
+          </span>
+        )}
+        {/* Pulse ring when playing */}
+        {isPlaying && (
+          <span className="absolute inset-0 rounded-full border-2 border-[#D4AF37] animate-ping opacity-50" />
+        )}
+      </button>
 
       {/* ── NAVBAR ── */}
       <header className="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-md border-b border-[#E5DFD3]">
