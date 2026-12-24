@@ -168,6 +168,9 @@ export default function App() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
+  // 3D page open state
+  const [splashDone, setSplashDone] = useState(false);
+
   const [packetCount, setPacketCount] = useState<number>(10);
   const [formData, setFormData] = useState({
     name: '',
@@ -185,6 +188,9 @@ export default function App() {
   useEffect(() => {
     fetchBrandInfo().then((res) => setBrandInfo(res.data));
     fetchVideos().then((res) => setVideos(res.data));
+
+    // Splash done after animation completes
+    const t = setTimeout(() => setSplashDone(true), 1500);
 
     // Background audio setup — autoplay on first user interaction
     const audio = new Audio('/bg-audio.mp3');
@@ -213,6 +219,7 @@ export default function App() {
     document.addEventListener('touchstart', playOnce);
 
     return () => {
+      clearTimeout(t);
       audio.pause();
       audio.src = '';
     };
@@ -348,6 +355,46 @@ export default function App() {
         a, button, select, [role="button"] { cursor: ${PURI_CURSOR_POINTER} !important; }
         input, textarea { cursor: text !important; }
       `}</style>
+
+      {/* ── 3D SPLASH SCREEN ── */}
+      {!splashDone && (
+        <div className="splash-overlay fixed inset-0 z-[999] flex flex-col items-center justify-center bg-[#0d2b1d]"
+          style={{ pointerEvents: splashDone ? 'none' : 'all' }}
+        >
+          {/* Rotating puri ring */}
+          <div className="relative flex items-center justify-center mb-6">
+            <div className="absolute w-40 h-40 rounded-full border-4 border-[#D4AF37]/30 animate-spin" style={{ animationDuration: '8s' }} />
+            <div className="absolute w-28 h-28 rounded-full border-2 border-[#D4AF37]/20 animate-spin" style={{ animationDuration: '5s', animationDirection: 'reverse' }} />
+            <img
+              src="/logo.png"
+              alt="Indore Poore"
+              className="w-24 h-24 rounded-full object-cover shadow-2xl"
+              style={{ animation: 'float 2s ease-in-out infinite' }}
+            />
+          </div>
+          <h1 className="text-3xl font-extrabold tracking-widest text-[#D4AF37] uppercase mb-2"
+            style={{ animation: 'shimmer 2s linear infinite',
+              background: 'linear-gradient(90deg,#D4AF37 25%,#FFF8DC 50%,#D4AF37 75%)',
+              backgroundSize: '200% auto',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent' }}>
+            Indore Poore
+          </h1>
+          <p className="text-[#FCD34D]/70 text-sm tracking-widest uppercase">Loading fresh crunch...</p>
+          {/* Loading bar */}
+          <div className="mt-6 w-48 h-1 bg-white/10 rounded-full overflow-hidden">
+            <div className="h-full bg-[#D4AF37] rounded-full" style={{ animation: 'loadBar 1.3s ease forwards' }} />
+          </div>
+          <style>{`
+            @keyframes loadBar { from { width: 0% } to { width: 100% } }
+          `}</style>
+        </div>
+      )}
+
+      {/* ── MAIN PAGE with 3D open animation ── */}
+      <div className="page-entry min-h-screen bg-[#FAF7F2] text-[#1F2937] font-sans antialiased"
+        style={{ transformOrigin: 'center top' }}
+      >
 
       {/* ── FLOATING AUDIO BUTTON ── */}
       <button
@@ -1001,6 +1048,8 @@ export default function App() {
           </div>
         </div>
       )}
+
+      </div> {/* ── END page-entry wrapper ── */}
     </div>
   );
 }
