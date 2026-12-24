@@ -67,8 +67,8 @@ const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwh9nnYM6oLLsd
 const DEMO_BRAND_INFO: BrandInfo = {
   brandName: 'Indore Poore',
   tagline: 'Exclusive 100-Piece Crispy Pani Puri Packets',
-  phone: '+91 98260 00108',
-  whatsapp: '919826000108',
+  phone: '+91 93400 79371',
+  whatsapp: '919340079371',
   email: 'orders@indorepoore.in',
   address: 'Plot 42, Scheme No. 78, Vijay Nagar, Indore, Madhya Pradesh 452010',
   businessHours: 'Mon – Sun: 8:00 AM – 9:00 PM IST',
@@ -250,26 +250,26 @@ export default function App() {
     const name = formData.name.trim();
     const area = formData.area.trim();
 
-    if (!name) newErrors.name = 'Naam zaroori hai';
-    else if (name.length < 2) newErrors.name = 'Kam se kam 2 characters chahiye';
+    if (!name) newErrors.name = 'Full name is required';
+    else if (name.length < 2) newErrors.name = 'Name must be at least 2 characters';
 
-    if (!phone) newErrors.phone = 'Phone number zaroori hai';
+    if (!phone) newErrors.phone = 'Phone number is required';
     else if (!/^[6-9]\d{9}$/.test(phone.replace(/[\s+\-()]/g, '')))
-      newErrors.phone = 'Valid 10-digit Indian mobile number daalo';
+      newErrors.phone = 'Enter a valid 10-digit Indian mobile number';
 
-    if (!formData.eventDate) newErrors.eventDate = 'Date zaroori hai';
+    if (!formData.eventDate) newErrors.eventDate = 'Date is required';
     else {
       const selected = new Date(formData.eventDate);
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      if (selected < today) newErrors.eventDate = 'Past date select nahi kar sakte';
+      if (selected < today) newErrors.eventDate = 'Please select a future date';
     }
 
-    if (safePackets < 1) newErrors.packets = 'Kam se kam 1 packet zaroori hai';
-    else if (safePackets > 5000) newErrors.packets = '5000 se zyada packets ek order mein nahi';
+    if (safePackets < 1) newErrors.packets = 'Minimum 1 packet required';
+    else if (safePackets > 5000) newErrors.packets = 'Maximum 5000 packets per order';
 
-    if (!area) newErrors.area = 'Delivery area zaroori hai';
-    else if (area.length < 3) newErrors.area = 'Sahi area naam daalo';
+    if (!area) newErrors.area = 'Delivery area is required';
+    else if (area.length < 3) newErrors.area = 'Please enter a valid area name';
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -318,6 +318,18 @@ export default function App() {
       whatsappUrl: `https://wa.me/${brandInfo.whatsapp}?text=${encodeURIComponent(summaryText)}`,
     });
     setCopied(false);
+
+    // Reset form after successful submit
+    setFormData({
+      name: '',
+      phone: '',
+      eventType: 'Shadi / Wedding',
+      eventDate: '',
+      area: '',
+      message: '',
+    });
+    setPacketCount(10);
+    setErrors({});
   };
 
   const toggleAudio = () => {
@@ -852,8 +864,16 @@ export default function App() {
                 type="number"
                 min="1"
                 max="5000"
-                value={packetCount}
-                onChange={(e) => { setPacketCount(Number(e.target.value)); setErrors((p) => ({ ...p, packets: '' })); }}
+                value={packetCount === 0 ? '' : packetCount}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setPacketCount(val === '' ? 0 : Number(val));
+                  setErrors((p) => ({ ...p, packets: '' }));
+                }}
+                onBlur={(e) => {
+                  if (!e.target.value || Number(e.target.value) < 1) setPacketCount(1);
+                }}
+                placeholder="e.g. 10"
                 className={`w-full px-4 py-3 rounded-xl border bg-white text-base font-bold text-[#1B4332] focus:outline-none transition-colors ${errors.packets ? 'border-red-400' : 'border-[#D6CFC2] focus:border-[#1B4332]'}`}
               />
               {errors.packets && <p className="text-xs text-red-500 flex items-center gap-1">⚠ {errors.packets}</p>}
@@ -892,8 +912,16 @@ export default function App() {
 
             {/* Summary error count */}
             {Object.keys(errors).length > 0 && (
-              <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm">
-                ⚠ Kripya {Object.keys(errors).length} field{Object.keys(errors).length > 1 ? 's' : ''} sahi se bharein
+              <div className="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm">
+                <span>⚠ Please fill {Object.keys(errors).length} required field{Object.keys(errors).length > 1 ? 's' : ''} correctly</span>
+                <button
+                  type="button"
+                  onClick={() => setErrors({})}
+                  className="ml-2 text-red-400 hover:text-red-600 font-bold text-lg leading-none"
+                  aria-label="Dismiss"
+                >
+                  ×
+                </button>
               </div>
             )}
 
@@ -947,6 +975,20 @@ export default function App() {
                 <MapPin className="w-4 h-4 text-[#FCD34D] shrink-0 mt-1" />
                 <span>{brandInfo.address}</span>
               </p>
+              {/* Google Map embed */}
+              <div className="rounded-2xl overflow-hidden border border-white/10 mt-2">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.6!2d75.8936!3d22.7534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fd0b7b3b3b3b%3A0x0!2sVijay+Nagar%2C+Indore%2C+Madhya+Pradesh!5e0!3m2!1sen!2sin!4v1234567890"
+                  width="100%"
+                  height="180"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Indore Poore Location — Vijay Nagar, Indore"
+                  className="w-full"
+                />
+              </div>
             </div>
           </div>
 
