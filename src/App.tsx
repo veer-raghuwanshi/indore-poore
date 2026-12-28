@@ -65,12 +65,12 @@ interface InquiryResult {
 const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwh9nnYM6oLLsd67XnnQ4TEWJw54yRGoF6-q3Wu7YJHmhJvE6uYBp89EO4CmKih4vd-6A/exec';
 
 const DEMO_BRAND_INFO: BrandInfo = {
-  brandName: 'Indore Poore',
+  brandName: 'Indore Pani Poore',
   tagline: 'Exclusive 100-Piece Crispy Pani Puri Packets',
   phone: '+91 93400 79371',
   whatsapp: '919340079371',
   email: 'orders@indorepoore.in',
-  address: 'Plot 42, Scheme No. 78, Vijay Nagar, Indore, Madhya Pradesh 452010',
+  address: 'Office No. 79/1, Panchal Compound, Lasudia Mori, Dewas Naka, Indore, Madhya Pradesh',
   businessHours: 'Mon – Sun: 8:00 AM – 9:00 PM IST',
   packetImageUrl: '/packet.png',
 };
@@ -978,14 +978,14 @@ export default function App() {
               {/* Google Map embed */}
               <div className="rounded-2xl overflow-hidden border border-white/10 mt-2">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.6!2d75.8936!3d22.7534!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fd0b7b3b3b3b%3A0x0!2sVijay+Nagar%2C+Indore%2C+Madhya+Pradesh!5e0!3m2!1sen!2sin!4v1234567890"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3679.8!2d75.8577!3d22.7196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3962fd0b7b3b3b3b%3A0x0!2sLasudia+Mori%2C+Dewas+Naka%2C+Indore%2C+Madhya+Pradesh!5e0!3m2!1sen!2sin!4v1234567890"
                   width="100%"
                   height="180"
                   style={{ border: 0 }}
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Indore Poore Location — Vijay Nagar, Indore"
+                  title="Indore Pani Poore — Dewas Naka, Indore"
                   className="w-full"
                 />
               </div>
