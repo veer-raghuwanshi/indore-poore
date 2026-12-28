@@ -35,6 +35,7 @@ interface BrandInfo {
   brandName: string;
   tagline: string;
   phone: string;
+  phone2?: string;
   whatsapp: string;
   email: string;
   address: string;
@@ -68,6 +69,7 @@ const DEMO_BRAND_INFO: BrandInfo = {
   brandName: 'Indore Pani Poore',
   tagline: 'Exclusive 100-Piece Crispy Pani Puri Packets',
   phone: '+91 93400 79371',
+  phone2: '+91 74896 91422',
   whatsapp: '919340079371',
   email: 'orders@indorepoore.in',
   address: 'Office No. 79/1, Panchal Compound, Lasudia Mori, Dewas Naka, Indore, Madhya Pradesh',
@@ -495,7 +497,7 @@ export default function App() {
       </header>
 
       {/* ── MARQUEE PUNCHLINE STRIP ── */}
-      <div className="bg-[#1B4332] text-white py-2.5 overflow-hidden border-b border-[#143326]">
+      <div className="bg-gradient-to-r from-[#1B4332] via-[#2D6A4F] to-[#1B4332] text-white py-3 overflow-hidden border-b border-[#143326] shadow-lg">
         <style>{`
           @keyframes marquee {
             0% { transform: translateX(0); }
@@ -523,7 +525,7 @@ export default function App() {
             '💚 Pani Poori Supply Ka Bharosemand Partner',
             '⭐ Crunch Jo Tike — Quality Jo Dikhe',
           ].map((text, i) => (
-            <span key={i} className="inline-flex items-center gap-2 px-8 text-xs font-semibold tracking-wide text-[#FCD34D]">
+            <span key={i} className="inline-flex items-center gap-2 px-8 text-xs font-bold tracking-wide gold-shine">
               {text}
               <span className="text-white/30 mx-2">|</span>
             </span>
@@ -594,24 +596,24 @@ export default function App() {
       </section>
 
       {/* ── TRUST STRIP ── */}
-      <section className="py-10 bg-[#F3EFE6] border-y border-[#E5DFD3]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 premium-gradient-1 border-y border-[#1B4332]/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { icon: ShieldCheck, title: 'FSSAI Certified', desc: 'Full food-safety compliance for every batch packed in Indore.' },
               { icon: Sparkles, title: '100% Touch-Free Hygiene', desc: 'Automated counting and sealed pouches keep every puri clean.' },
               { icon: Package, title: 'Exact 100-Piece Pack', desc: 'Zero confusion in planning weddings, parties & stall stock.' },
               { icon: Award, title: 'Long-Lasting Crunch', desc: 'Uniformly puffed golden puris with moisture-lock protection.' },
-            ].map((item) => {
+            ].map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="trust-card-3d bg-white rounded-2xl p-5 border border-[#E5DFD3] flex items-start gap-3.5 shadow-sm">
-                  <div className="icon-3d w-10 h-10 rounded-xl bg-[#1B4332]/10 text-[#1B4332] flex items-center justify-center shrink-0">
+                <div key={item.title} className="trust-card-3d bg-white/95 backdrop-blur-sm rounded-2xl p-5 border border-white/20 flex items-start gap-3.5 shadow-lg hover:shadow-2xl">
+                  <div className={`icon-3d w-11 h-11 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#FCD34D] text-white flex items-center justify-center shrink-0 ${idx === 0 ? 'icon-bounce' : ''}`}>
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-[#1B4332]">{item.title}</h3>
-                    <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">{item.desc}</p>
+                    <p className="text-xs text-[#4B5563] mt-1 leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               );
@@ -736,14 +738,14 @@ export default function App() {
       </section>
 
       {/* ── BULK ORDERS ── */}
-      <section id="bulk-orders" className="py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="bulk-orders" className="py-16 lg:py-24 premium-gradient-2">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#C2410C]">Bulk Packet Supply</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1B4332]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#FCD34D]">Bulk Packet Supply</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
               Shadi, Events, Festivals &amp; Thela Daily Supply
             </h2>
-            <p className="text-sm sm:text-base text-[#4B5563]">
+            <p className="text-sm sm:text-base text-white/80">
               We supply sealed 100-piece packets directly to your venue, society, shop, or chat stall.
             </p>
           </div>
@@ -754,23 +756,23 @@ export default function App() {
               { icon: Flame, title: 'Festivals', rec: '10 – 25 Packets', desc: 'Diwali, Holi, Navratri & society celebrations made super easy and hygienic.', type: 'Festival Order', preset: 15 },
               { icon: Users, title: 'Panipuri Events & Parties', rec: '5 – 20 Packets', desc: 'Birthday parties, kitty parties, corporate gatherings & family get-togethers.', type: 'Panipuri Event / Bulk Party', preset: 10 },
               { icon: Store, title: 'Thela & Chat Stall Supply', rec: '10 – 200+ Packets', desc: 'Consistent daily/weekly wholesale supply for panipuri thelas, stalls & sweet shops.', type: 'Thela / Chat Stall Daily Supply', preset: 50 },
-            ].map((card) => {
+            ].map((card, idx) => {
               const Icon = card.icon;
               return (
-                <div key={card.title} className="bulk-card-3d bg-white rounded-3xl p-6 border border-[#E5DFD3] shadow-sm flex flex-col justify-between space-y-5">
+                <div key={card.title} className="bulk-card-3d bg-white/95 backdrop-blur-sm rounded-3xl p-6 border border-white/20 shadow-lg hover:shadow-2xl flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
-                    <div className="w-11 h-11 rounded-2xl bg-[#1B4332]/10 text-[#1B4332] flex items-center justify-center">
-                      <Icon className="w-5 h-5" />
+                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br from-[#D4AF37] to-[#FCD34D] text-white flex items-center justify-center ${idx === 0 ? 'icon-bounce' : ''}`}>
+                      <Icon className="w-6 h-6" />
                     </div>
                     <h3 className="text-lg font-bold text-[#1B4332]">{card.title}</h3>
-                    <p className="text-xs text-[#6B7280] leading-relaxed">{card.desc}</p>
-                    <div className="inline-block px-3 py-1 rounded-full bg-[#FAF7F2] border border-[#E5DFD3] text-[11px] font-semibold text-[#C2410C]">
+                    <p className="text-xs text-[#4B5563] leading-relaxed">{card.desc}</p>
+                    <div className="inline-block px-3 py-1.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#FCD34D] text-[11px] font-bold text-[#1B4332] shadow-md">
                       {card.rec}
                     </div>
                   </div>
                   <button
                     onClick={() => handlePresetOrder(card.type, card.preset)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B4332] hover:text-[#C2410C] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B4332] hover:text-[#D4AF37] transition-colors bg-white/50 px-3 py-2 rounded-lg"
                   >
                     Use {card.preset} Packets in Form
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -934,8 +936,8 @@ export default function App() {
       </section>
 
       {/* ── FOOTER ── */}
-      <footer id="contact" className="bg-[#1B4332] text-white pt-14 pb-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <footer id="contact" className="premium-gradient-1 text-white pt-14 pb-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
@@ -958,6 +960,12 @@ export default function App() {
                   <Phone className="w-4 h-4 text-[#FCD34D] shrink-0" />
                   <a href={`tel:${brandInfo.phone.replace(/\s+/g, '')}`} className="hover:text-white">{brandInfo.phone}</a>
                 </li>
+                {brandInfo.phone2 && (
+                  <li className="flex items-center gap-2.5">
+                    <Phone className="w-4 h-4 text-[#FCD34D] shrink-0" />
+                    <a href={`tel:${brandInfo.phone2.replace(/\s+/g, '')}`} className="hover:text-white">{brandInfo.phone2}</a>
+                  </li>
+                )}
                 <li className="flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-[#FCD34D] shrink-0" />
                   <a href={`mailto:${brandInfo.email}`} className="hover:text-white">{brandInfo.email}</a>
